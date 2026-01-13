@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BTX • IA (PWA)</title>
+
+  <meta name="theme-color" content="#0b0f0c" />
+  <meta name="description" content="BTX IA — PWA simples com botão de consulta via Worker (proxy) para a OpenAI." />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <header class="top">
+        <div class="logo">BTX</div>
+        <div class="title">
+          <h1>BTX • IA</h1>
+          <p class="sub">Pergunte qualquer coisa. A chamada vai pelo seu Worker (proxy), com a chave guardada no Cloudflare.</p>
+        </div>
+      </header>
+
+      <div class="grid">
+        <label class="field">
+          <span>Sua pergunta</span>
+          <textarea id="prompt" rows="5" placeholder="Ex.: Resuma este laudo, liste hipóteses e conduta..."></textarea>
+        </label>
+
+        <div class="row">
+          <button id="btnRun" class="btn">Perguntar</button>
+          <button id="btnClear" class="btn ghost">Limpar</button>
+          <span id="status" class="status">Pronto.</span>
+        </div>
+
+        <label class="field">
+          <span>Resposta</span>
+          <pre id="out" class="out" aria-live="polite"></pre>
+        </label>
+
+        <details class="details">
+          <summary>Configuração do Worker (URL)</summary>
+          <p>
+            Se seu app estiver em GitHub Pages e o Worker em Cloudflare, você precisa dizer ao app qual é a URL do Worker.
+            Abra o arquivo <code>app.js</code> e ajuste <code>WORKER_BASE_URL</code>.
+          </p>
+          <p class="mono">
+            Exemplo: <code>https://btx-aprox.seuusuario.workers.dev</code>
+          </p>
+        </details>
+      </div>
+
+      <footer class="foot">
+        <span class="pill">offline-first</span>
+        <span class="pill">sem chave no navegador</span>
+        <span class="pill">Cloudflare Worker</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
